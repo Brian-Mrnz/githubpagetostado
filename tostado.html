@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOSTADO — Coffee & Apparel | Indumentaria Minimalista</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            display: ['"Outfit"', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              DEFAULT: '#F9F6F0',
+              50: '#FDFBF8',
+              100: '#F9F6F0',
+              200: '#EFE6D8',
+              300: '#DFCBB2',
+            },
+            espresso: {
+              DEFAULT: '#3A2618',
+              700: '#563925',
+              800: '#3A2618',
+              900: '#24160D',
+            },
+            terracotta: {
+              DEFAULT: '#A8643A',
+              500: '#B87246',
+              600: '#A8643A',
+              700: '#8A4F2C',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Patrón orgánico sutil de curvas de tueste */
+    .bg-roast-curves {
+      background-image: url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 28 Q 35 10, 70 28 T 140 28 M0 70 Q 35 52, 70 70 T 140 70 M0 112 Q 35 94, 70 112 T 140 112' fill='none' stroke='%23A8643A' stroke-width='0.9' stroke-opacity='0.10'/%3E%3C/svg%3E");
+    }
+
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .drawer-enter {
+      animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.4s ease-out forwards;
+    }
+
+    /* Limpiar flechas de inputs numéricos si se desea, pero mantener accesibilidad */
+    input[type="number"]::-webkit-inner-spin-button {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-cream-100 text-espresso-800 font-sans antialiased selection:bg-terracotta-600 selection:text-white">
+
+  <!-- =========================================================
+       1. NAVEGACIÓN SUPERIOR FIJA
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-cream-100/95 backdrop-blur-md border-b border-cream-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo SVG Grano de Café + TOSTADO -->
+        <a href="#inicio" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-2xl bg-espresso-800 text-cream-100 flex items-center justify-center shadow-sm group-hover:bg-terracotta-600 transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <ellipse cx="12" cy="12" rx="6.5" ry="9.5" transform="rotate(-24 12 12)"/>
+              <path d="M8.8 4.8 C 11.8 9.2, 12.2 14.8, 15.2 19.2"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-extrabold tracking-[0.22em] text-lg text-espresso-800 block leading-none">TOSTADO</span>
+            <span class="text-[11px] uppercase tracking-widest text-terracotta-600 font-semibold">Coffee &amp; Apparel</span>
+          </div>
+        </a>
+
+        <!-- Enlaces Desktop -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-espresso-700">
+          <a href="#catalogo" class="hover:text-terracotta-600 transition-colors">Catálogo</a>
+          <a href="#personalizador" class="hover:text-terracotta-600 transition-colors">Personalizador</a>
+          <a href="#packaging" class="hover:text-terracotta-600 transition-colors">Packaging</a>
+          <a href="#calculadora" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cream-200 hover:bg-cream-300/70 text-espresso-800 font-semibold transition-colors">
+            <svg class="w-4 h-4 text-terracotta-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>
+            </svg>
+            Calculadora
+          </a>
+          <a href="#contacto" class="hover:text-terracotta-600 transition-colors">Contacto / Pedidos</a>
+        </nav>
+
+        <!-- Carrito + Menú Móvil -->
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="open-cart-btn" class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-espresso-800 hover:bg-terracotta-600 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="hidden sm:inline">Pedido</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center w-5 h-5 text-[11px] font-bold rounded-full bg-terracotta-600 text-white border border-cream-100/20">0</span>
+          </button>
+
+          <button type="button" id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl border border-cream-300 text-espresso-800 hover:bg-cream-200">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Menú Móvil -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream-200/95 border-b border-cream-300 px-4 pt-3 pb-5 space-y-2">
+      <a href="#catalogo" class="block px-4 py-2.5 rounded-xl font-medium text-espresso-800 hover:bg-cream-100">Catálogo de Remeras</a>
+      <a href="#personalizador" class="block px-4 py-2.5 rounded-xl font-medium text-espresso-800 hover:bg-cream-100">Personalizador Frente / Espalda</a>
+      <a href="#packaging" class="block px-4 py-2.5 rounded-xl font-medium text-espresso-800 hover:bg-cream-100">Identidad &amp; Packaging</a>
+      <a href="#calculadora" class="block px-4 py-2.5 rounded-xl font-semibold bg-espresso-800 text-white">Calculadora de Costos</a>
+      <a href="#contacto" class="block px-4 py-2.5 rounded-xl font-medium text-espresso-800 hover:bg-cream-100">Contacto / Pedidos</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. HERO COMERCIAL PERSUASIVO
+  ========================================================== -->
+  <section id="inicio" class="bg-roast-curves border-b border-cream-200 pt-12 pb-20 lg:pt-20 lg:pb-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Texto Comercial -->
+        <div class="lg:col-span-6 space-y-6 animate-fade-up">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream-200 border border-cream-300 text-espresso-800 text-xs font-semibold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-terracotta-600"></span>
+            Algodón Peinado 24/1 • Estampa DTF Doble Zona
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-espresso-800 leading-[1.1] tracking-tight">
+            La calma del café de especialidad, <span class="text-terracotta-600">llevada a tu vestimenta diaria.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-espresso-700 leading-relaxed max-w-xl">
+            En <strong>TOSTADO</strong> diseñamos indumentaria minimalista en algodón peinado 24/1 con estampas DTF aplicadas en <strong>dos zonas independientes (pecho + espalda)</strong>. Prendas nobles que conservan su calce lavado tras lavado y llegan en packaging ecológico reutilizable.
+          </p>
+
+          <!-- Diferenciales clave -->
+          <div class="grid grid-cols-3 gap-3 pt-1 max-w-lg">
+            <div class="bg-white/85 border border-cream-200 rounded-2xl p-3.5 shadow-sm">
+              <p class="font-display font-bold text-xs sm:text-sm text-espresso-800">2 Zonas DTF</p>
+              <p class="text-[11px] text-espresso-700 mt-0.5">Pecho sutil + espalda ilustrada</p>
+            </div>
+            <div class="bg-white/85 border border-cream-200 rounded-2xl p-3.5 shadow-sm">
+              <p class="font-display font-bold text-xs sm:text-sm text-espresso-800">100% Algodón</p>
+              <p class="text-[11px] text-espresso-700 mt-0.5">Peinado 24/1 pre-lavado</p>
+            </div>
+            <div class="bg-white/85 border border-cream-200 rounded-2xl p-3.5 shadow-sm">
+              <p class="font-display font-bold text-xs sm:text-sm text-espresso-800">Pack Kraft</p>
+              <p class="text-[11px] text-espresso-700 mt-0.5">Bolsa + etiqueta semilla</p>
+            </div>
+          </div>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-4 pt-3">
+            <a href="#catalogo" class="px-7 py-3.5 rounded-full bg-espresso-800 hover:bg-terracotta-600 text-white font-semibold text-sm shadow-md transition-all inline-flex items-center gap-2">
+              <span>Explorar Catálogo</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#personalizador" class="px-6 py-3.5 rounded-full bg-white hover:bg-cream-200 text-espresso-800 border border-cream-300 font-semibold text-sm transition-all inline-flex items-center gap-2">
+              <span>Personalizar Prenda</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Visual Técnico Doble Zona -->
+        <div class="lg:col-span-6">
+          <div class="bg-white border border-cream-200 rounded-3xl p-6 sm:p-9 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Arquitectura de Diseño</span>
+                <h2 class="font-display text-lg font-bold text-espresso-800">Estampado Independiente: Pecho + Espalda</h2>
+              </div>
+              <span class="text-xs font-semibold bg-cream-200 text-espresso-800 px-3 py-1 rounded-full">Unisex • S al XL</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- Frente -->
+              <div class="bg-cream-100 border border-cream-200 rounded-2xl p-5 text-center">
+                <svg viewBox="0 0 200 190" class="w-40 h-40 mx-auto drop-shadow-sm">
+                  <path d="M64 26 L82 20 C88 31 112 31 118 20 L136 26 L176 55 L158 81 L140 66 L140 172 L60 172 L60 66 L42 81 L24 55 Z" fill="#F9F6F0" stroke="#DFCBB2" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M82 20 C88 34 112 34 118 20" fill="none" stroke="#A8643A" stroke-width="1.5"/>
+                  <rect x="108" y="62" width="23" height="23" rx="3" fill="none" stroke="#A8643A" stroke-width="1" stroke-dasharray="2 2"/>
+                  <ellipse cx="119.5" cy="70" rx="3.5" ry="5.2" transform="rotate(-24 119.5 70)" fill="none" stroke="#3A2618" stroke-width="1.5"/>
+                  <path d="M117.8 66 C119.5 69, 119.5 71, 121.2 74" fill="none" stroke="#3A2618" stroke-width="1.2"/>
+                  <text x="119.5" y="82" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="4.4" letter-spacing="0.8" fill="#3A2618">TOSTADO</text>
+                </svg>
+                <span class="inline-block mt-2 px-3 py-1 rounded-full bg-cream-200 text-espresso-800 text-[11px] font-bold uppercase tracking-wider">Zona 1 • Pecho</span>
+                <p class="text-xs text-espresso-700 mt-2">Isotipo minimalista discreto en el sector izquierdo.</p>
+              </div>
+
+              <!-- Espalda -->
+              <div class="bg-cream-100 border border-cream-200 rounded-2xl p-5 text-center">
+                <svg viewBox="0 0 200 190" class="w-40 h-40 mx-auto drop-shadow-sm">
+                  <path d="M64 26 L82 22 C92 26 108 26 118 22 L136 26 L176 55 L158 81 L140 66 L140 172 L60 172 L60 66 L42 81 L24 55 Z" fill="#3A2618" stroke="#24160D" stroke-width="2" stroke-linejoin="round"/>
+                  <rect x="72" y="52" width="56" height="68" rx="4" fill="none" stroke="#DFCBB2" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.6"/>
+                  <!-- Método V60 lineal crema -->
+                  <path d="M84 72 L116 72 L106 92 L94 92 Z" fill="none" stroke="#F9F6F0" stroke-width="1.9" stroke-linejoin="round"/>
+                  <path d="M114 76 C121 76 121 86 111 86" fill="none" stroke="#F9F6F0" stroke-width="1.7"/>
+                  <path d="M95 60 Q98 64 95 68 M105 58 Q108 62 105 66" fill="none" stroke="#DFCBB2" stroke-width="1.6" stroke-linecap="round"/>
+                  <text x="100" y="105" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="6.4" letter-spacing="1.4" fill="#F9F6F0">SINGLE ORIGIN</text>
+                  <text x="100" y="113" text-anchor="middle" font-family="Inter, sans-serif" font-weight="500" font-size="4.4" letter-spacing="1" fill="#DFCBB2">POUR-OVER V60</text>
+                </svg>
+                <span class="inline-block mt-2 px-3 py-1 rounded-full bg-cream-200 text-espresso-800 text-[11px] font-bold uppercase tracking-wider">Zona 2 • Espalda</span>
+                <p class="text-xs text-espresso-700 mt-2">Ilustración protagonista centrada con tinta DTF flexible.</p>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-cream-200 flex flex-wrap items-center justify-between gap-2 text-xs text-espresso-700">
+              <span>✓ Tinta DTF suave al tacto (no se cuartea)</span>
+              <span class="font-semibold text-terracotta-600">Planchado térmico a 160 °C</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. CATÁLOGO INTERACTIVO DE PRODUCTOS
+  ========================================================== -->
+  <section id="catalogo" class="py-16 sm:py-24 bg-white border-b border-cream-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">Colección Oficial</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-espresso-800 mt-1">Catálogo TOSTADO</h2>
+          <p class="text-sm sm:text-base text-espresso-700 mt-2 max-w-xl">
+            Seleccioná el talle en cada prenda, inspeccioná su vista frente/espalda o sumala directo a tu pedido.
+          </p>
+        </div>
+
+        <!-- Filtros por Color / Categoría -->
+        <div class="flex flex-wrap gap-2" id="catalog-filters">
+          <button type="button" data-filter="todos" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-espresso-800 text-white transition-all">Todos (4)</button>
+          <button type="button" data-filter="espresso" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-cream-100 text-espresso-800 border border-cream-300 hover:bg-cream-200 transition-all">Marrón Espresso</button>
+          <button type="button" data-filter="crudo" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-cream-100 text-espresso-800 border border-cream-300 hover:bg-cream-200 transition-all">Crema Crudo</button>
+          <button type="button" data-filter="arena" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-cream-100 text-espresso-800 border border-cream-300 hover:bg-cream-200 transition-all">Arena Tostado</button>
+          <button type="button" data-filter="packs" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-cream-100 text-espresso-800 border border-cream-300 hover:bg-cream-200 transition-all">Packs Cafetería</button>
+        </div>
+      </div>
+
+      <!-- Grilla de Productos -->
+      <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7">
+        <!-- Renderizado dinámico por JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. PERSONALIZADOR INTERACTIVO FRENTE Y ESPALDA (DUAL-ZONE)
+  ========================================================== -->
+  <section id="personalizador" class="py-16 sm:py-24 bg-cream-100 border-b border-cream-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">Dual-Zone Studio</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-espresso-800 mt-1">Personalizador Frente y Espalda</h2>
+        <p class="text-sm sm:text-base text-espresso-700 mt-2">
+          Configurá en tiempo real el color del algodón, la ilustración trasera y un texto breve en el pecho para tu prenda o equipo de cafetería.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Vista Previa Simultánea (6 columnas) -->
+        <div class="lg:col-span-6 bg-white border border-cream-200 rounded-3xl p-6 sm:p-8 shadow-md lg:sticky lg:top-28">
+          <div class="flex items-center justify-between mb-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-espresso-700">Vista Previa en Tiempo Real</span>
+            <span id="studio-badge" class="text-xs font-semibold bg-cream-200 text-espresso-800 px-3 py-1 rounded-full">Crema Crudo • Talle M</span>
+          </div>
+
+          <!-- Lienzo Dual: Frente y Espalda lado a lado -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-cream-100 p-4 rounded-2xl border border-cream-200">
+            
+            <!-- FRENTE -->
+            <div class="bg-white rounded-xl p-4 border border-cream-200 text-center">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta-600 mb-2">Frente (Pecho)</p>
+              <div id="studio-front-canvas" class="w-full h-48 rounded-xl flex items-center justify-center relative transition-colors duration-300">
+                <!-- Actualizado por JS -->
+              </div>
+            </div>
+
+            <!-- ESPALDA -->
+            <div class="bg-white rounded-xl p-4 border border-cream-200 text-center">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta-600 mb-2">Espalda (Central)</p>
+              <div id="studio-back-canvas" class="w-full h-48 rounded-xl flex items-center justify-center relative transition-colors duration-300">
+                <!-- Actualizado por JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-3 bg-cream-100 px-4 py-3 rounded-2xl border border-cream-200 text-xs">
+            <span class="text-espresso-700">Incluye bolsa kraft reutilizable + etiqueta semilla</span>
+            <span class="font-display font-bold text-base text-espresso-800">$16.500</span>
+          </div>
+        </div>
+
+        <!-- Controles de Configuración (6 columnas) -->
+        <div class="lg:col-span-6 bg-white border border-cream-200 rounded-3xl p-6 sm:p-8 shadow-md space-y-6">
+          
+          <!-- 1. Color de Prenda -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-3">1. Color de Algodón Peinado 24/1</label>
+            <div class="grid grid-cols-3 gap-3" id="studio-color-group">
+              <button type="button" data-color="crudo" class="studio-color-btn flex items-center gap-2.5 p-3 rounded-2xl border-2 border-espresso-800 bg-cream-100 text-left transition-all">
+                <span class="w-6 h-6 rounded-full bg-[#F6F1E7] border border-espresso-700 shrink-0"></span>
+                <div>
+                  <span class="block text-xs font-bold text-espresso-800">Crudo</span>
+                  <span class="block text-[10px] text-espresso-700">#F6F1E7</span>
+                </div>
+              </button>
+
+              <button type="button" data-color="arena" class="studio-color-btn flex items-center gap-2.5 p-3 rounded-2xl border border-cream-300 bg-white hover:bg-cream-100 text-left transition-all">
+                <span class="w-6 h-6 rounded-full bg-[#DFCBB2] border border-espresso-700 shrink-0"></span>
+                <div>
+                  <span class="block text-xs font-bold text-espresso-800">Arena</span>
+                  <span class="block text-[10px] text-espresso-700">#DFCBB2</span>
+                </div>
+              </button>
+
+              <button type="button" data-color="espresso" class="studio-color-btn flex items-center gap-2.5 p-3 rounded-2xl border border-cream-300 bg-white hover:bg-cream-100 text-left transition-all">
+                <span class="w-6 h-6 rounded-full bg-[#3A2618] shrink-0"></span>
+                <div>
+                  <span class="block text-xs font-bold text-espresso-800">Espresso</span>
+                  <span class="block text-[10px] text-espresso-700">#3A2618</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Ilustración de Espalda -->
+          <div>
+            <label for="studio-back-select" class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-2">2. Ilustración de Espalda</label>
+            <select id="studio-back-select" class="w-full rounded-xl border border-cream-300 bg-cream-100 px-4 py-3 text-sm font-medium text-espresso-800 focus:outline-none focus:ring-2 focus:ring-terracotta-600">
+              <option value="v60">Método Pour-Over V60 (Diagrama de filtrado)</option>
+              <option value="botanical">Grano Botánico (Curvas de tueste y cafeto)</option>
+              <option value="espresso">Extracción Espresso (Portafiltro y crema)</option>
+              <option value="minimal">Solo Pecho Minimal (Espalda totalmente lisa)</option>
+            </select>
+          </div>
+
+          <!-- 3. Texto personalizado en pecho -->
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <label for="studio-chest-text" class="text-xs font-bold uppercase tracking-wider text-espresso-800">3. Texto Personalizado en Pecho (Opcional)</label>
+              <span id="char-counter" class="text-[11px] text-espresso-700">0 / 16</span>
+            </div>
+            <input type="text" id="studio-chest-text" maxlength="16" placeholder="Ej: CAFE DEL RIO / BARISTA" class="w-full rounded-xl border border-cream-300 bg-cream-100 px-4 py-3 text-sm text-espresso-800 focus:outline-none focus:ring-2 focus:ring-terracotta-600" />
+            <p class="text-[11px] text-espresso-700 mt-1.5">Se estampa debajo de nuestro isotipo de grano de café en el pecho.</p>
+          </div>
+
+          <!-- 4. Selector de Talle -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-800 mb-2">4. Seleccionar Talle</label>
+            <div class="grid grid-cols-4 gap-2.5" id="studio-size-group">
+              <button type="button" data-size="S" class="studio-size-btn py-2.5 rounded-xl border border-cream-300 bg-cream-100 text-xs font-bold text-espresso-800 hover:bg-cream-200 transition-all">S</button>
+              <button type="button" data-size="M" class="studio-size-btn py-2.5 rounded-xl border-2 border-espresso-800 bg-espresso-800 text-xs font-bold text-white transition-all">M</button>
+              <button type="button" data-size="L" class="studio-size-btn py-2.5 rounded-xl border border-cream-300 bg-cream-100 text-xs font-bold text-espresso-800 hover:bg-cream-200 transition-all">L</button>
+              <button type="button" data-size="XL" class="studio-size-btn py-2.5 rounded-xl border border-cream-300 bg-cream-100 text-xs font-bold text-espresso-800 hover:bg-cream-200 transition-all">XL</button>
+            </div>
+          </div>
+
+          <!-- Botón Sumar al Carrito -->
+          <button type="button" id="add-custom-to-cart" class="w-full py-4 rounded-full bg-espresso-800 hover:bg-terracotta-600 text-white font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span>Sumar Remera Personalizada al Pedido ($16.500)</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. IDENTIDAD Y PACKAGING SOSTENIBLE
+  ========================================================== -->
+  <section id="packaging" class="py-16 sm:py-24 bg-white border-b border-cream-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">Producción &amp; Sustentabilidad</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-espresso-800 mt-1">Identidad Visual y Packaging Ecológico</h2>
+        <p class="text-sm sm:text-base text-espresso-700 mt-2">
+          Cada detalle de nuestra cadena productiva busca coherencia estética, bajo impacto ambiental y una experiencia de entrega memorable.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Tarjeta 1: Proceso de Producción -->
+        <div class="bg-cream-100 border border-cream-200 rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-espresso-800 text-cream-100 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-espresso-800 mb-2">Confección y Estampado DTF</h3>
+            <p class="text-sm text-espresso-700 leading-relaxed">
+              Trabajamos con <strong>algodón peinado 24/1</strong> pre-lavado para evitar encogimientos. Aplicamos transfers DTF textiles de alta elasticidad mediante planchado térmico controlado a <strong>160 °C</strong> en dos zonas independientes (pecho y espalda).
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-cream-200 text-xs font-semibold text-terracotta-600">
+            Tiempo estándar: 15 min por prenda terminada
+          </div>
+        </div>
+
+        <!-- Tarjeta 2: Paleta Cromática Oficial (Copiable) -->
+        <div class="bg-cream-100 border border-cream-200 rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-espresso-800 text-cream-100 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-espresso-800 mb-2">Paleta Cromática Oficial</h3>
+            <p class="text-sm text-espresso-700 leading-relaxed mb-4">
+              Inspirada en el grano verde, el tueste medio y la extracción espresso. Hacé clic en cualquier color para copiar su código hexadecimal:
+            </p>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-hex="#F9F6F0" class="copy-hex-btn flex items-center gap-2 p-2.5 rounded-xl bg-white border border-cream-300 hover:border-terracotta-600 transition-all text-left">
+                <span class="w-5 h-5 rounded-full bg-[#F9F6F0] border border-espresso-700 shrink-0"></span>
+                <div>
+                  <span class="block text-[11px] font-bold text-espresso-800">Crema Crudo</span>
+                  <span class="block text-[10px] text-espresso-700">#F9F6F0</span>
+                </div>
+              </button>
+
+              <button type="button" data-hex="#EFE6D8" class="copy-hex-btn flex items-center gap-2 p-2.5 rounded-xl bg-white border border-cream-300 hover:border-terracotta-600 transition-all text-left">
+                <span class="w-5 h-5 rounded-full bg-[#EFE6D8] border border-espresso-700 shrink-0"></span>
+                <div>
+                  <span class="block text-[11px] font-bold text-espresso-800">Arena Tostado</span>
+                  <span class="block text-[10px] text-espresso-700">#EFE6D8</span>
+                </div>
+              </button>
+
+              <button type="button" data-hex="#3A2618" class="copy-hex-btn flex items-center gap-2 p-2.5 rounded-xl bg-white border border-cream-300 hover:border-terracotta-600 transition-all text-left">
+                <span class="w-5 h-5 rounded-full bg-[#3A2618] shrink-0"></span>
+                <div>
+                  <span class="block text-[11px] font-bold text-espresso-800">Espresso</span>
+                  <span class="block text-[10px] text-espresso-700">#3A2618</span>
+                </div>
+              </button>
+
+              <button type="button" data-hex="#A8643A" class="copy-hex-btn flex items-center gap-2 p-2.5 rounded-xl bg-white border border-cream-300 hover:border-terracotta-600 transition-all text-left">
+                <span class="w-5 h-5 rounded-full bg-[#A8643A] shrink-0"></span>
+                <div>
+                  <span class="block text-[11px] font-bold text-espresso-800">Terracota</span>
+                  <span class="block text-[10px] text-espresso-700">#A8643A</span>
+                </div>
+              </button>
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-cream-200 text-xs text-espresso-700">
+            Tipografías: <strong>Outfit</strong> + <strong>Inter</strong>
+          </div>
+        </div>
+
+        <!-- Tarjeta 3: Packaging Sostenible -->
+        <div class="bg-cream-100 border border-cream-200 rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-espresso-800 text-cream-100 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-espresso-800 mb-2">Packaging Reutilizable</h3>
+            <p class="text-sm text-espresso-700 leading-relaxed">
+              Eliminamos bolsas plásticas de un solo uso. Presentamos cada remera envuelta en <strong>papel seda protector</strong> dentro de una <strong>bolsa de papel kraft grueso</strong> con faja de cierre impresa y una <strong>etiqueta colgante de papel semilla</strong> lista para germinar.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-cream-200 text-xs font-semibold text-terracotta-600">
+            Costo unitario de packaging: $900 ARS
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. CALCULADORA DE COSTOS Y PRECIO DE VENTA (PUNTO 11 TP N°16)
+  ========================================================== -->
+  <section id="calculadora" class="py-16 sm:py-24 bg-espresso-800 text-cream-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-espresso-900 border border-espresso-700 text-cream-300 text-xs font-bold uppercase tracking-wider mb-3">
+          Herramienta Tecnológica • Punto 11 del TP N°16
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Calculadora de Costos y Precio de Venta</h2>
+        <p class="text-sm sm:text-base text-cream-200/85 mt-3 leading-relaxed">
+          Esta herramienta recibe los costos de <strong>remera base</strong>, <strong>insumos de estampa DTF</strong>, <strong>packaging ecológico</strong>, <strong>otros gastos operativos</strong>, <strong>tiempo de producción</strong>, <strong>margen de ganancia</strong> y <strong>cantidad del lote</strong>. Procesa el cálculo unitario y entrega en tiempo real el costo total, el precio sugerido al público y la ganancia neta proyectada.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Panel de Entradas (7 columnas) -->
+        <div class="lg:col-span-7 bg-espresso-900/90 border border-espresso-700 rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-espresso-700 pb-4">
+            <h3 class="font-display font-bold text-lg text-white">1. Parámetros de Producción (ARS $)</h3>
+            <button type="button" id="reset-calc-btn" class="text-xs font-semibold text-cream-300 hover:text-white underline transition-colors">
+              Restaurar valores base
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Remera base -->
+            <div>
+              <label for="calc-base" class="block text-xs font-semibold text-cream-200 mb-1.5">Remera base algodón peinado 24/1</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-2.5 text-cream-300 text-sm">$</span>
+                <input type="number" id="calc-base" min="0" step="100" value="6800" class="calc-field w-full pl-8 pr-4 py-2.5 rounded-xl bg-espresso-800 border border-espresso-700 text-white font-semibold text-sm focus:outline-none focus:border-terracotta-500" />
+              </div>
+            </div>
+
+            <!-- Insumos DTF -->
+            <div>
+              <label for="calc-dtf" class="block text-xs font-semibold text-cream-200 mb-1.5">Insumos estampa DTF (2 zonas)</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-2.5 text-cream-300 text-sm">$</span>
+                <input type="number" id="calc-dtf" min="0" step="100" value="1800" class="calc-field w-full pl-8 pr-4 py-2.5 rounded-xl bg-espresso-800 border border-espresso-700 text-white font-semibold text-sm focus:outline-none focus:border-terracotta-500" />
+              </div>
+            </div>
+
+            <!-- Packaging -->
+            <div>
+              <label for="calc-pack" class="block text-xs font-semibold text-cream-200 mb-1.5">Packaging kraft + etiqueta semilla</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-2.5 text-cream-300 text-sm">$</span>
+                <input type="number" id="calc-pack" min="0" step="50" value="900" class="calc-field w-full pl-8 pr-4 py-2.5 rounded-xl bg-espresso-800 border border-espresso-700 text-white font-semibold text-sm focus:outline-none focus:border-terracotta-500" />
+              </div>
+            </div>
+
+            <!-- Otros gastos -->
+            <div>
+              <label for="calc-otros" class="block text-xs font-semibold text-cream-200 mb-1.5">Otros gastos (energía / desgaste)</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-2.5 text-cream-300 text-sm">$</span>
+                <input type="number" id="calc-otros" min="0" step="50" value="400" class="calc-field w-full pl-8 pr-4 py-2.5 rounded-xl bg-espresso-800 border border-espresso-700 text-white font-semibold text-sm focus:outline-none focus:border-terracotta-500" />
+              </div>
+            </div>
+
+            <!-- Tiempo producción -->
+            <div>
+              <label for="calc-mins" class="block text-xs font-semibold text-cream-200 mb-1.5">Tiempo de producción (minutos)</label>
+              <div class="relative">
+                <input type="number" id="calc-mins" min="0" step="1" value="15" class="calc-field w-full px-4 py-2.5 rounded-xl bg-espresso-800 border border-espresso-700 text-white font-semibold text-sm focus:outline-none focus:border-terracotta-500" />
+                <span class="absolute right-3.5 top-2.5 text-cream-300 text-xs">min</span>
+              </div>
+            </div>
+
+            <!-- Valor hora -->
+            <div>
+              <label for="calc-rate" class="block text-xs font-semibold text-cream-200 mb-1.5">Valor hora de trabajo ($/h)</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-2.5 text-cream-300 text-sm">$</span>
+                <input type="number" id="calc-rate" min="0" step="200" value="4400" class="calc-field w-full pl-8 pr-4 py-2.5 rounded-xl bg-espresso-800 border border-espresso-700 text-white font-semibold text-sm focus:outline-none focus:border-terracotta-500" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Margen de Ganancia (Slider + Input Numérico) & Cantidad de Lote -->
+          <div class="pt-4 border-t border-espresso-700 grid grid-cols-1 sm:grid-cols-12 gap-5 items-end">
+            <div class="sm:col-span-8">
+              <div class="flex justify-between items-center mb-2">
+                <label for="calc-margin-range" class="text-xs font-bold uppercase tracking-wider text-cream-200">Margen de ganancia deseado (%)</label>
+                <div class="flex items-center gap-1">
+                  <input type="number" id="calc-margin-num" min="0" max="300" step="5" value="50" class="w-16 px-2 py-1 rounded-lg bg-espresso-800 border border-espresso-700 text-right text-xs font-bold text-white focus:outline-none focus:border-terracotta-500" />
+                  <span class="text-xs font-bold text-cream-300">%</span>
+                </div>
+              </div>
+              <input type="range" id="calc-margin-range" min="10" max="150" step="5" value="50" class="w-full accent-terracotta-500 cursor-pointer" />
+            </div>
+
+            <div class="sm:col-span-4">
+              <label for="calc-batch" class="block text-xs font-bold uppercase tracking-wider text-cream-200 mb-2">Unidades del lote</label>
+              <input type="number" id="calc-batch" min="1" max="1000" step="1" value="10" class="calc-field w-full px-4 py-2 rounded-xl bg-espresso-800 border border-espresso-700 text-white font-bold text-sm focus:outline-none focus:border-terracotta-500" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel de Resultados (5 columnas) -->
+        <div class="lg:col-span-5 bg-white text-espresso-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+          <div class="flex items-center justify-between border-b border-cream-200 pb-4">
+            <h3 class="font-display font-bold text-lg text-espresso-800">2. Resultados en Tiempo Real</h3>
+            <span class="text-[11px] font-bold uppercase bg-cream-200 text-espresso-800 px-3 py-1 rounded-full">Análisis Unitario</span>
+          </div>
+
+          <!-- Tarjetas Destacadas -->
+          <div class="grid grid-cols-2 gap-3.5">
+            <div class="bg-cream-100 border border-cream-200 rounded-2xl p-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-espresso-700 block">Costo Total Unitario</span>
+              <span id="out-unit-cost" class="font-display text-2xl font-extrabold text-espresso-800 mt-1 block">$11.000</span>
+              <span id="out-labor-sub" class="text-[11px] text-espresso-700 block mt-0.5">Incluye $1.100 mano de obra</span>
+            </div>
+
+            <div class="bg-cream-100 border border-cream-200 rounded-2xl p-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta-600 block">Ganancia por Unidad</span>
+              <span id="out-unit-profit" class="font-display text-2xl font-extrabold text-terracotta-600 mt-1 block">+$5.500</span>
+              <span id="out-margin-sub" class="text-[11px] text-espresso-700 block mt-0.5">Margen aplicado: 50%</span>
+            </div>
+          </div>
+
+          <!-- Precio Sugerido -->
+          <div class="bg-espresso-800 text-white rounded-2xl p-5 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-cream-300 block">Precio de Venta Sugerido</span>
+              <span id="out-sale-price" class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-0.5 block">$16.500</span>
+            </div>
+            <div class="text-right">
+              <span class="text-[11px] text-cream-300 block">Proyección Lote (<span id="out-batch-label">10</span> u.)</span>
+              <span id="out-batch-profit" class="font-display text-lg font-bold text-cream-200">+$55.000</span>
+              <span id="out-batch-revenue" class="text-[11px] text-cream-300 block">Facturación: $165.000</span>
+            </div>
+          </div>
+
+          <!-- Barra de Desglose Porcentual -->
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-espresso-700 mb-2">
+              <span>Costo Producción (<span id="pct-cost-text">67%</span>)</span>
+              <span>Ganancia Neta (<span id="pct-profit-text">33%</span>)</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full bg-cream-200 overflow-hidden flex">
+              <div id="bar-cost" class="bg-espresso-800 h-full transition-all duration-300" style="width: 67%"></div>
+              <div id="bar-profit" class="bg-terracotta-600 h-full transition-all duration-300" style="width: 33%"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. FOOTER INSTITUCIONAL Y PRESENCIA DIGITAL
+  ========================================================== -->
+  <footer id="contacto" class="bg-cream-200/70 text-espresso-800 pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-cream-300">
+        
+        <!-- Marca -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-espresso-800 text-cream-100 flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <ellipse cx="12" cy="12" rx="6.5" ry="9.5" transform="rotate(-24 12 12)"/>
+                <path d="M8.8 4.8 C 11.8 9.2, 12.2 14.8, 15.2 19.2"/>
+              </svg>
+            </div>
+            <span class="font-display font-extrabold tracking-[0.22em] text-base text-espresso-800">TOSTADO</span>
+          </div>
+          <p class="text-sm text-espresso-700 leading-relaxed">
+            Indumentaria minimalista inspirada en la cultura del café de especialidad. Algodón peinado 24/1, estampa DTF doble zona y packaging sostenible.
+          </p>
+        </div>
+
+        <!-- Enlaces Rápidos -->
+        <div>
+          <h4 class="font-display font-bold text-xs uppercase tracking-wider text-espresso-800 mb-4">Navegación</h4>
+          <ul class="space-y-2.5 text-sm text-espresso-700">
+            <li><a href="#catalogo" class="hover:text-terracotta-600 transition-colors">Catálogo de Remeras</a></li>
+            <li><a href="#personalizador" class="hover:text-terracotta-600 transition-colors">Personalizador Dual-Zone</a></li>
+            <li><a href="#packaging" class="hover:text-terracotta-600 transition-colors">Identidad &amp; Packaging</a></li>
+            <li><a href="#calculadora" class="hover:text-terracotta-600 transition-colors">Calculadora de Costos</a></li>
+          </ul>
+        </div>
+
+        <!-- Presencia Digital -->
+        <div>
+          <h4 class="font-display font-bold text-xs uppercase tracking-wider text-espresso-800 mb-4">Presencia Digital</h4>
+          <ul class="space-y-2.5 text-sm text-espresso-700">
+            <li>• Instagram: <strong>@tostado.apparel</strong></li>
+            <li>• TikTok: <strong>@tostado.coffeewear</strong></li>
+            <li>• WhatsApp Business: <strong>+54 9 341 555-0192</strong></li>
+            <li>• Punto de retiro: <strong>Rosario, Santa Fe</strong></li>
+          </ul>
+        </div>
+
+        <!-- Pedidos Mayoristas / Cafeterías -->
+        <div>
+          <h4 class="font-display font-bold text-xs uppercase tracking-wider text-espresso-800 mb-4">Atención a Cafeterías</h4>
+          <p class="text-sm text-espresso-700 mb-4">
+            Armamos packs personalizados con el logo de tu cafetería en el pecho.
+          </p>
+          <button type="button" id="open-cart-footer-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-espresso-800 hover:bg-terracotta-600 text-white text-xs font-semibold transition-all">
+            Abrir Formulario de Pedido
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-espresso-700">
+        <p class="font-semibold">TOSTADO — Coffee &amp; Apparel | Trabajo Práctico N°16 | Brian Martinez Benitez</p>
+        <p>Rosario, Provincia de Santa Fe • Argentina</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       DRAWER CARRITO LATERAL Y FORMULARIO DE PEDIDO
+  ========================================================== -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <!-- Backdrop -->
+    <div id="cart-backdrop" class="absolute inset-0 bg-espresso-900/60 backdrop-blur-xs"></div>
+    
+    <!-- Panel Lateral -->
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-cream-100 shadow-2xl flex flex-col drawer-enter border-l border-cream-300">
+      <!-- Header Carrito -->
+      <div class="px-6 py-5 bg-white border-b border-cream-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-lg text-espresso-800">Tu Pedido TOSTADO</h3>
+          <p class="text-xs text-espresso-700">Envío a domicilio o retiro sin cargo en Rosario</p>
+        </div>
+        <button type="button" id="close-cart-btn" aria-label="Cerrar carrito" class="p-2 rounded-xl hover:bg-cream-200 text-espresso-800">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Lista de Ítems -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Renderizado por JS -->
+      </div>
+
+      <!-- Formulario de Envío de Pedido -->
+      <div class="p-6 bg-white border-t border-cream-200 space-y-4">
+        <div class="flex justify-between items-center text-base font-bold text-espresso-800">
+          <span>Subtotal estimado:</span>
+          <span id="cart-subtotal" class="font-display text-xl text-terracotta-600">$0</span>
+        </div>
+
+        <form id="checkout-form" class="space-y-3">
+          <input type="text" id="checkout-name" required placeholder="Nombre y apellido / Cafetería *" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-xs text-espresso-800 focus:outline-none focus:border-terracotta-600" />
+          <div class="grid grid-cols-2 gap-2.5">
+            <input type="tel" id="checkout-phone" required placeholder="WhatsApp *" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-xs text-espresso-800 focus:outline-none focus:border-terracotta-600" />
+            <select id="checkout-delivery" class="w-full px-3 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-xs text-espresso-800 focus:outline-none focus:border-terracotta-600">
+              <option value="Retiro en Rosario">Retiro sin cargo (Rosario)</option>
+              <option value="Envío a domicilio">Envío a domicilio</option>
+            </select>
+          </div>
+          <button type="submit" id="checkout-submit-btn" class="w-full py-3.5 rounded-full bg-espresso-800 hover:bg-terracotta-600 text-white font-semibold text-xs sm:text-sm shadow-md transition-all">
+            Confirmar y Enviar Pedido
+          </button>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       MODAL DE VISTA RÁPIDA Y CONFIRMACIÓN (SIN ALERT)
+  ========================================================== -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white border border-cream-200 rounded-3xl max-w-md w-full p-7 shadow-2xl animate-fade-up space-y-4">
+      <div class="flex items-center justify-between">
+        <span id="modal-kicker" class="text-[11px] font-bold uppercase tracking-wider text-terracotta-600">TOSTADO</span>
+        <button type="button" id="close-info-modal" class="p-1.5 rounded-lg hover:bg-cream-100 text-espresso-800">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <h3 id="modal-title" class="font-display text-2xl font-bold text-espresso-800">Título</h3>
+      <div id="modal-body" class="text-sm text-espresso-700 leading-relaxed space-y-2"></div>
+      <button type="button" id="modal-ok-btn" class="w-full py-3 rounded-full bg-espresso-800 hover:bg-terracotta-600 text-white font-semibold text-xs sm:text-sm transition-all">
+        Continuar
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT COMPLETO
+  ========================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // -------------------------------------------------------
+      // 1. DATOS DEL CATÁLOGO (4 MODELOS OBLIGATORIOS)
+      // -------------------------------------------------------
+      const catalogProducts = [
+        {
+          id: 'single-origin-v60',
+          name: 'Single Origin V60',
+          category: 'espresso',
+          colorName: 'Marrón Espresso',
+          bgHex: '#3A2618',
+          inkHex: '#F9F6F0',
+          strokeHex: '#24160D',
+          price: 16500,
+          badge: 'Más Vendida',
+          frontDesc: 'Isotipo grano de café en pecho izquierdo.',
+          backDesc: 'Diagrama lineal de filtrado Pour-Over V60 en espalda.'
+        },
+        {
+          id: 'minimal-bean',
+          name: 'Minimal Bean',
+          category: 'crudo',
+          colorName: 'Crema Crudo',
+          bgHex: '#F9F6F0',
+          inkHex: '#3A2618',
+          strokeHex: '#DFCBB2',
+          price: 16500,
+          badge: 'Clásico Diario',
+          frontDesc: 'Grano minimalista + sello TOSTADO en pecho.',
+          backDesc: 'Curvas orgánicas de tueste y botánica de cafeto.'
+        },
+        {
+          id: 'chemex-bloom',
+          name: 'Chemex Bloom',
+          category: 'arena',
+          colorName: 'Arena Tostado',
+          bgHex: '#EFE6D8',
+          inkHex: '#3A2618',
+          strokeHex: '#D5C1A5',
+          price: 16500,
+          badge: 'Edición Tierra',
+          frontDesc: 'Isotipo TOSTADO en tono marrón espresso.',
+          backDesc: 'Ilustración geométrica de extracción Chemex.'
+        },
+        {
+          id: 'pack-cafeteria-x3',
+          name: 'Pack Cafetería / Barista x3',
+          category: 'packs',
+          colorName: 'Curva Surtida Personalizable',
+          bgHex: '#A8643A',
+          inkHex: '#FFFFFF',
+          strokeHex: '#8A4F2C',
+          price: 45000,
+          badge: 'Ahorro 9% • x3 U.',
+          frontDesc: 'Logo TOSTADO + nombre de tu cafetería en pecho.',
+          backDesc: '3 remeras a elección en talles y colores surtidos.'
+        }
+      ];
+
+      // Estado de talles seleccionados por tarjeta
+      const cardSelectedSizes = {
+        'single-origin-v60': 'M',
+        'minimal-bean': 'M',
+        'chemex-bloom': 'L',
+        'pack-cafeteria-x3': 'M'
+      };
+
+      const catalogGrid = document.getElementById('catalog-grid');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+
+      // Renderizar tarjetas del catálogo
+      function renderCatalog(filter = 'todos') {
+        catalogGrid.innerHTML = '';
+        const list = filter === 'todos' ? catalogProducts : catalogProducts.filter(p => p.category === filter);
+
+        list.forEach(prod => {
+          const activeSize = cardSelectedSizes[prod.id] || 'M';
+          const card = document.createElement('article');
+          card.className = 'bg-cream-100 border border-cream-200 rounded-3xl p-5 flex flex-col justify-between shadow-xs hover:shadow-md transition-all animate-fade-up';
+
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white text-espresso-800 border border-cream-200">${prod.badge}</span>
+                <button type="button" data-quick="${prod.id}" class="quick-view-btn text-[11px] font-semibold text-terracotta-600 hover:underline">Vista rápida</button>
+              </div>
+
+              <!-- Mockup SVG -->
+              <div class="w-full h-44 rounded-2xl bg-white border border-cream-200 flex items-center justify-center p-3 mb-4 relative">
+                <svg viewBox="0 0 200 180" class="h-full w-auto drop-shadow-xs">
+                  <path d="M64 24 L82 18 C88 29 112 29 118 18 L136 24 L176 53 L158 79 L140 64 L140 168 L60 168 L60 64 L42 79 L24 53 Z" fill="${prod.bgHex}" stroke="${prod.strokeHex}" stroke-width="2" stroke-linejoin="round"/>
+                  <ellipse cx="118" cy="66" rx="4" ry="6" transform="rotate(-24 118 66)" fill="none" stroke="${prod.inkHex}" stroke-width="1.6"/>
+                  <text x="100" y="112" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="7" letter-spacing="1.4" fill="${prod.inkHex}">TOSTADO</text>
+                  <text x="100" y="122" text-anchor="middle" font-family="Inter, sans-serif" font-weight="500" font-size="4.6" letter-spacing="0.8" fill="${prod.inkHex}" opacity="0.8">${prod.colorName.toUpperCase()}</text>
+                </svg>
+              </div>
+
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-display font-bold text-base text-espresso-800">${prod.name}</h3>
+                  <p class="text-xs text-espresso-700 mt-0.5">${prod.colorName}</p>
+                </div>
+                <span class="font-display font-extrabold text-base text-terracotta-600">$${prod.price.toLocaleString('es-AR')}</span>
+              </div>
+
+              <!-- Selector Interactivo de Talle -->
+              <div class="mt-4">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-espresso-700 mb-1.5">Seleccionar Talle:</span>
+                <div class="grid grid-cols-4 gap-1.5">
+                  ${['S', 'M', 'L', 'XL'].map(sz => `
+                    <button type="button" data-prod="${prod.id}" data-size="${sz}" class="card-size-btn py-1.5 rounded-lg text-xs font-bold transition-all ${activeSize === sz ? 'bg-espresso-800 text-white' : 'bg-white text-espresso-800 border border-cream-300 hover:bg-cream-200'}">
+                      ${sz}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <button type="button" data-add="${prod.id}" class="add-catalog-btn mt-5 w-full py-3 rounded-full bg-espresso-800 hover:bg-terracotta-600 text-white text-xs font-semibold transition-all flex items-center justify-center gap-1.5">
+              <span>Agregar al pedido</span>
+            </button>
+          `;
+
+          catalogGrid.appendChild(card);
+        });
+
+        // Listeners de talles en tarjetas
+        document.querySelectorAll('.card-size-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const pId = e.currentTarget.getAttribute('data-prod');
+            const sz = e.currentTarget.getAttribute('data-size');
+            cardSelectedSizes[pId] = sz;
+            renderCatalog(filter);
+          });
+        });
+
+        // Listeners de Vista Rápida
+        document.querySelectorAll('.quick-view-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const pId = e.currentTarget.getAttribute('data-quick');
+            const item = catalogProducts.find(p => p.id === pId);
+            if (!item) return;
+            openInfoModal(
+              'Ficha Técnica • Doble Zona',
+              `${item.name} ($${item.price.toLocaleString('es-AR')})`,
+              `
+                <p><strong>Color / Presentación:</strong> ${item.colorName}</p>
+                <p><strong>Zona 1 (Frente):</strong> ${item.frontDesc}</p>
+                <p><strong>Zona 2 (Espalda):</strong> ${item.backDesc}</p>
+                <p><strong>Confección:</strong> Algodón peinado 24/1 pre-lavado con entrega en bolsa kraft y etiqueta de papel semilla.</p>
+              `
+            );
+          });
+        });
+
+        // Listeners de Agregar al Pedido
+        document.querySelectorAll('.add-catalog-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const pId = e.currentTarget.getAttribute('data-add');
+            const item = catalogProducts.find(p => p.id === pId);
+            if (!item) return;
+            const chosenSize = cardSelectedSizes[pId] || 'M';
+            addToCart({
+              key: `${item.id}-${chosenSize}`,
+              name: item.name,
+              variant: `${item.colorName} • Talle ${chosenSize}`,
+              price: item.price,
+              qty: 1
+            });
+            openCartDrawer();
+          });
+        });
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => {
+            b.classList.remove('bg-espresso-800', 'text-white');
+            b.classList.add('bg-cream-100', 'text-espresso-800', 'border', 'border-cream-300');
+          });
+          btn.classList.remove('bg-cream-100', 'text-espresso-800', 'border', 'border-cream-300');
+          btn.classList.add('bg-espresso-800', 'text-white');
+          renderCatalog(btn.getAttribute('data-filter'));
+        });
+      });
+
+      renderCatalog();
+
+      // -------------------------------------------------------
+      // 2. PERSONALIZADOR INTERACTIVO DUAL-ZONE
+      // -------------------------------------------------------
+      const studioState = {
+        color: 'crudo',
+        backDesign: 'v60',
+        chestText: '',
+        size: 'M'
+      };
+
+      const studioPalette = {
+        crudo: { label: 'Crema Crudo', bg: '#F6F1E7', ink: '#3A2618', stroke: '#DFCBB2' },
+        arena: { label: 'Arena Tostado', bg: '#DFCBB2', ink: '#3A2618', stroke: '#C2A887' },
+        espresso: { label: 'Marrón Espresso', bg: '#3A2618', ink: '#F9F6F0', stroke: '#24160D' }
+      };
+
+      const backDesignLabels = {
+        v60: 'Método Pour-Over V60',
+        botanical: 'Grano Botánico',
+        espresso: 'Extracción Espresso',
+        minimal: 'Solo Pecho Minimal'
+      };
+
+      function renderStudioPreview() {
+        const pal = studioPalette[studioState.color];
+        document.getElementById('studio-badge').textContent = `${pal.label} • Talle ${studioState.size}`;
+
+        // Render Frente
+        const frontCanvas = document.getElementById('studio-front-canvas');
+        frontCanvas.innerHTML = `
+          <svg viewBox="0 0 200 180" class="w-40 h-40">
+            <path d="M64 24 L82 18 C88 29 112 29 118 18 L136 24 L176 53 L158 79 L140 64 L140 168 L60 168 L60 64 L42 79 L24 53 Z" fill="${pal.bg}" stroke="${pal.stroke}" stroke-width="2" stroke-linejoin="round"/>
+            <ellipse cx="120" cy="64" rx="4" ry="6" transform="rotate(-24 120 64)" fill="none" stroke="${pal.ink}" stroke-width="1.6"/>
+            <path d="M118.2 60 C120 63, 120 65, 121.8 68" fill="none" stroke="${pal.ink}" stroke-width="1.2"/>
+            <text x="120" y="77" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="4.6" letter-spacing="0.8" fill="${pal.ink}">TOSTADO</text>
+            ${studioState.chestText ? `<text x="120" y="84" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="4" letter-spacing="0.4" fill="${pal.ink}" opacity="0.85">${escapeHtml(studioState.chestText.toUpperCase())}</text>` : ''}
+          </svg>
+        `;
+
+        // Render Espalda
+        let backIllustrationSvg = '';
+        if (studioState.backDesign === 'v60') {
+          backIllustrationSvg = `
+            <path d="M84 68 L116 68 L106 88 L94 88 Z" fill="none" stroke="${pal.ink}" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M114 72 C121 72 121 82 111 82" fill="none" stroke="${pal.ink}" stroke-width="1.7"/>
+            <path d="M95 56 Q98 60 95 64 M105 54 Q108 58 105 62" fill="none" stroke="${pal.ink}" stroke-width="1.5" stroke-linecap="round"/>
+            <text x="100" y="102" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="6.2" letter-spacing="1.3" fill="${pal.ink}">POUR-OVER V60</text>
+          `;
+        } else if (studioState.backDesign === 'botanical') {
+          backIllustrationSvg = `
+            <path d="M76 66 Q92 56 108 66 T124 66" fill="none" stroke="${pal.ink}" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M76 78 Q92 68 108 78 T124 78" fill="none" stroke="${pal.ink}" stroke-width="1.7" stroke-linecap="round"/>
+            <ellipse cx="100" cy="94" rx="5.5" ry="8" transform="rotate(-24 100 94)" fill="none" stroke="${pal.ink}" stroke-width="1.7"/>
+            <text x="100" y="112" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="6" letter-spacing="1.3" fill="${pal.ink}">ROAST BOTANICAL</text>
+          `;
+        } else if (studioState.backDesign === 'espresso') {
+          backIllustrationSvg = `
+            <rect x="86" y="64" width="28" height="16" rx="3" fill="none" stroke="${pal.ink}" stroke-width="1.8"/>
+            <line x1="68" y1="70" x2="86" y2="70" stroke="${pal.ink}" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M95 82 L95 92 M105 82 L105 92" stroke="${pal.ink}" stroke-width="1.6" stroke-linecap="round"/>
+            <text x="100" y="106" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="6" letter-spacing="1.3" fill="${pal.ink}">ESPRESSO EXTRACTION</text>
+          `;
+        } else {
+          backIllustrationSvg = `
+            <text x="100" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-style="italic" font-size="5.5" fill="${pal.ink}" opacity="0.55">Espalda Lisa Minimal</text>
+          `;
+        }
+
+        const backCanvas = document.getElementById('studio-back-canvas');
+        backCanvas.innerHTML = `
+          <svg viewBox="0 0 200 180" class="w-40 h-40">
+            <path d="M64 24 L82 20 C92 24 108 24 118 20 L136 24 L176 53 L158 79 L140 64 L140 168 L60 168 L60 64 L42 79 L24 53 Z" fill="${pal.bg}" stroke="${pal.stroke}" stroke-width="2" stroke-linejoin="round"/>
+            ${backIllustrationSvg}
+          </svg>
+        `;
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      // Color buttons
+      document.querySelectorAll('.studio-color-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.studio-color-btn').forEach(b => {
+            b.classList.remove('border-2', 'border-espresso-800', 'bg-cream-100');
+            b.classList.add('border', 'border-cream-300', 'bg-white');
+          });
+          btn.classList.remove('border', 'border-cream-300', 'bg-white');
+          btn.classList.add('border-2', 'border-espresso-800', 'bg-cream-100');
+          studioState.color = btn.getAttribute('data-color');
+          renderStudioPreview();
+        });
+      });
+
+      // Back illustration select
+      document.getElementById('studio-back-select').addEventListener('change', (e) => {
+        studioState.backDesign = e.target.value;
+        renderStudioPreview();
+      });
+
+      // Chest custom text
+      const chestInput = document.getElementById('studio-chest-text');
+      chestInput.addEventListener('input', () => {
+        studioState.chestText = chestInput.value.trim();
+        document.getElementById('char-counter').textContent = `${chestInput.value.length} / 16`;
+        renderStudioPreview();
+      });
+
+      // Size buttons
+      document.querySelectorAll('.studio-size-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.studio-size-btn').forEach(b => {
+            b.classList.remove('border-2', 'border-espresso-800', 'bg-espresso-800', 'text-white');
+            b.classList.add('border', 'border-cream-300', 'bg-cream-100', 'text-espresso-800');
+          });
+          btn.classList.remove('border', 'border-cream-300', 'bg-cream-100', 'text-espresso-800');
+          btn.classList.add('border-2', 'border-espresso-800', 'bg-espresso-800', 'text-white');
+          studioState.size = btn.getAttribute('data-size');
+          renderStudioPreview();
+        });
+      });
+
+      // Sumar remera personalizada al carrito
+      document.getElementById('add-custom-to-cart').addEventListener('click', () => {
+        const pal = studioPalette[studioState.color];
+        const backLabel = backDesignLabels[studioState.backDesign];
+        const customNote = studioState.chestText ? ` | Pecho: "${studioState.chestText}"` : '';
+        addToCart({
+          key: `custom-${studioState.color}-${studioState.backDesign}-${studioState.size}-${studioState.chestText}`,
+          name: 'Remera Personalizada Dual-Zone',
+          variant: `${pal.label} • Talle ${studioState.size} • Espalda: ${backLabel}${customNote}`,
+          price: 16500,
+          qty: 1
+        });
+        openCartDrawer();
+      });
+
+      renderStudioPreview();
+
+      // -------------------------------------------------------
+      // 3. CARRITO DE PEDIDOS LATERAL
+      // -------------------------------------------------------
+      let cart = [];
+      const cartDrawer = document.getElementById('cart-drawer');
+      const cartItemsContainer = document.getElementById('cart-items-container');
+      const cartBadge = document.getElementById('cart-badge');
+      const cartSubtotal = document.getElementById('cart-subtotal');
+
+      function openCartDrawer() {
+        cartDrawer.classList.remove('hidden');
+        renderCart();
+      }
+
+      function closeCartDrawer() {
+        cartDrawer.classList.add('hidden');
+      }
+
+      document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
+      document.getElementById('open-cart-footer-btn').addEventListener('click', openCartDrawer);
+      document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
+      document.getElementById('cart-backdrop').addEventListener('click', closeCartDrawer);
+
+      function addToCart(item) {
+        const existing = cart.find(i => i.key === item.key);
+        if (existing) {
+          existing.qty += item.qty;
+        } else {
+          cart.push(item);
+        }
+        updateCartBadge();
+      }
+
+      function updateCartBadge() {
+        const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+        cartBadge.textContent = totalQty;
+      }
+
+      function renderCart() {
+        updateCartBadge();
+        if (cart.length === 0) {
+          cartItemsContainer.innerHTML = `
+            <div class="text-center py-12 space-y-2">
+              <p class="font-display font-bold text-base text-espresso-800">Tu pedido está vacío</p>
+              <p class="text-xs text-espresso-700">Agregá remeras desde el catálogo o configurá una prenda personalizada.</p>
+            </div>
+          `;
+          cartSubtotal.textContent = '$0';
+          return;
+        }
+
+        cartItemsContainer.innerHTML = '';
+        let subtotal = 0;
+
+        cart.forEach((item, idx) => {
+          subtotal += item.price * item.qty;
+          const row = document.createElement('div');
+          row.className = 'bg-white border border-cream-200 rounded-2xl p-4 flex items-start justify-between gap-3';
+          row.innerHTML = `
+            <div class="space-y-1">
+              <h4 class="font-display font-bold text-sm text-espresso-800">${item.name}</h4>
+              <p class="text-[11px] text-espresso-700 leading-snug">${item.variant}</p>
+              <p class="text-xs font-bold text-terracotta-600 pt-1">$${(item.price * item.qty).toLocaleString('es-AR')}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-dec="${idx}" class="w-7 h-7 rounded-lg bg-cream-100 hover:bg-cream-200 text-espresso-800 font-bold text-xs">−</button>
+              <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+              <button type="button" data-inc="${idx}" class="w-7 h-7 rounded-lg bg-cream-100 hover:bg-cream-200 text-espresso-800 font-bold text-xs">+</button>
+            </div>
+          `;
+          cartItemsContainer.appendChild(row);
+        });
+
+        cartSubtotal.textContent = `$${subtotal.toLocaleString('es-AR')}`;
+
+        document.querySelectorAll('[data-inc]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const idx = parseInt(e.currentTarget.getAttribute('data-inc'), 10);
+            cart[idx].qty += 1;
+            renderCart();
+          });
+        });
+
+        document.querySelectorAll('[data-dec]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const idx = parseInt(e.currentTarget.getAttribute('data-dec'), 10);
+            if (cart[idx].qty > 1) {
+              cart[idx].qty -= 1;
+            } else {
+              cart.splice(idx, 1);
+            }
+            renderCart();
+          });
+        });
+      }
+
+      document.getElementById('checkout-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (cart.length === 0) {
+          openInfoModal('Atención', 'Agregá al menos una prenda', '<p>Seleccioná un modelo del catálogo o del personalizador antes de enviar tu pedido.</p>');
+          return;
+        }
+        const name = document.getElementById('checkout-name').value.trim();
+        const phone = document.getElementById('checkout-phone').value.trim();
+        const delivery = document.getElementById('checkout-delivery').value;
+        const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+
+        closeCartDrawer();
+        openInfoModal(
+          'Pedido Confirmado • TOSTADO',
+          `¡Gracias, ${name}!`,
+          `
+            <p>Registramos tu solicitud correctamente. Nuestro equipo de Rosario se comunicará por WhatsApp al <strong>${phone}</strong> para coordinar el pago y la modalidad de <strong>${delivery}</strong>.</p>
+            <p class="pt-2 font-bold text-espresso-800">Total del pedido: $${total.toLocaleString('es-AR')}</p>
+          `
+        );
+        cart = [];
+        updateCartBadge();
+        e.target.reset();
+      });
+
+      // -------------------------------------------------------
+      // 4. COPIAR CÓDIGOS HEXADECIMALES DE PALETA
+      // -------------------------------------------------------
+      document.querySelectorAll('.copy-hex-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const hex = btn.getAttribute('data-hex');
+          const temp = document.createElement('input');
+          temp.value = hex;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+
+          openInfoModal(
+            'Identidad Visual TOSTADO',
+            `Color copiado: ${hex}`,
+            `<p>El código hexadecimal <strong>${hex}</strong> se copió al portapapeles para usar en tus piezas gráficas.</p>`
+          );
+        });
+      });
+
+      // -------------------------------------------------------
+      // 5. CALCULADORA DE COSTOS Y PRECIO DE VENTA (PUNTO 11)
+      // -------------------------------------------------------
+      const calcBase = document.getElementById('calc-base');
+      const calcDtf = document.getElementById('calc-dtf');
+      const calcPack = document.getElementById('calc-pack');
+      const calcOtros = document.getElementById('calc-otros');
+      const calcMins = document.getElementById('calc-mins');
+      const calcRate = document.getElementById('calc-rate');
+      const calcMarginRange = document.getElementById('calc-margin-range');
+      const calcMarginNum = document.getElementById('calc-margin-num');
+      const calcBatch = document.getElementById('calc-batch');
+
+      function updateCalculator() {
+        const base = Math.max(0, parseFloat(calcBase.value) || 0);
+        const dtf = Math.max(0, parseFloat(calcDtf.value) || 0);
+        const pack = Math.max(0, parseFloat(calcPack.value) || 0);
+        const otros = Math.max(0, parseFloat(calcOtros.value) || 0);
+        const mins = Math.max(0, parseFloat(calcMins.value) || 0);
+        const rate = Math.max(0, parseFloat(calcRate.value) || 0);
+        const marginPct = Math.max(0, parseFloat(calcMarginNum.value) || 0);
+        const batchQty = Math.max(1, parseInt(calcBatch.value, 10) || 1);
+
+        const laborCost = Math.round((mins / 60) * rate);
+        const unitCost = Math.round(base + dtf + pack + otros + laborCost);
+        const unitProfit = Math.round(unitCost * (marginPct / 100));
+        const salePrice = unitCost + unitProfit;
+
+        const batchProfit = unitProfit * batchQty;
+        const batchRevenue = salePrice * batchQty;
+
+        document.getElementById('out-unit-cost').textContent = `$${unitCost.toLocaleString('es-AR')}`;
+        document.getElementById('out-labor-sub').textContent = `Incluye $${laborCost.toLocaleString('es-AR')} mano de obra`;
+        document.getElementById('out-unit-profit').textContent = `+$${unitProfit.toLocaleString('es-AR')}`;
+        document.getElementById('out-margin-sub').textContent = `Margen aplicado: ${marginPct}%`;
+        document.getElementById('out-sale-price').textContent = `$${salePrice.toLocaleString('es-AR')}`;
+        document.getElementById('out-batch-label').textContent = batchQty;
+        document.getElementById('out-batch-profit').textContent = `+$${batchProfit.toLocaleString('es-AR')}`;
+        document.getElementById('out-batch-revenue').textContent = `Facturación: $${batchRevenue.toLocaleString('es-AR')}`;
+
+        const costPct = salePrice > 0 ? Math.round((unitCost / salePrice) * 100) : 100;
+        const profitPct = 100 - costPct;
+        document.getElementById('pct-cost-text').textContent = `${costPct}%`;
+        document.getElementById('pct-profit-text').textContent = `${profitPct}%`;
+        document.getElementById('bar-cost').style.width = `${costPct}%`;
+        document.getElementById('bar-profit').style.width = `${profitPct}%`;
+      }
+
+      // Sincronizar slider e input numérico de margen
+      calcMarginRange.addEventListener('input', () => {
+        calcMarginNum.value = calcMarginRange.value;
+        updateCalculator();
+      });
+
+      calcMarginNum.addEventListener('input', () => {
+        calcMarginRange.value = Math.min(150, Math.max(10, parseFloat(calcMarginNum.value) || 0));
+        updateCalculator();
+      });
+
+      document.querySelectorAll('.calc-field').forEach(el => {
+        el.addEventListener('input', updateCalculator);
+      });
+
+      document.getElementById('reset-calc-btn').addEventListener('click', () => {
+        calcBase.value = 6800;
+        calcDtf.value = 1800;
+        calcPack.value = 900;
+        calcOtros.value = 400;
+        calcMins.value = 15;
+        calcRate.value = 4400;
+        calcMarginRange.value = 50;
+        calcMarginNum.value = 50;
+        calcBatch.value = 10;
+        updateCalculator();
+      });
+
+      updateCalculator();
+
+      // -------------------------------------------------------
+      // 6. MODAL GENERAL Y MENÚ MÓVIL
+      // -------------------------------------------------------
+      const infoModal = document.getElementById('info-modal');
+      function openInfoModal(kicker, title, htmlBody) {
+        document.getElementById('modal-kicker').textContent = kicker;
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-body').innerHTML = htmlBody;
+        infoModal.classList.remove('hidden');
+        infoModal.classList.add('flex');
+      }
+
+      function closeInfoModal() {
+        infoModal.classList.add('hidden');
+        infoModal.classList.remove('flex');
+      }
+
+      document.getElementById('close-info-modal').addEventListener('click', closeInfoModal);
+      document.getElementById('modal-ok-btn').addEventListener('click', closeInfoModal);
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+    });
+  </script>
+</body>
+</html>
